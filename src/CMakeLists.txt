@@ -43,6 +43,7 @@ set_target_properties(
 )
 
 # https://www.youtube.com/watch?v=m0DwB4OvDXk
+include(GNUInstallDirs)
 install(TARGETS cppsample
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     COMPONENT cppsample_Runtime
@@ -50,6 +51,8 @@ install(TARGETS cppsample
     COMPONENT cppsample_Runtime
     NAMELINK_COMPONENT cppsample_Development
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    COMPONENT cppsample_Development
+  PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     COMPONENT cppsample_Development
 )
 
