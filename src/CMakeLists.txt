@@ -1,8 +1,4 @@
 
-if(NOT APPLE)
-  set(CMAKE_INSTALL_RPATH $ORIGIN)
-endif()
-
 option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
 
 set(cppsample_headers
@@ -60,6 +56,12 @@ install(TARGETS cppsample
 
 add_executable(main main.cpp)
 target_link_libraries(main PRIVATE cppsample)
+
+if(APPLE)
+  set_target_properties(main PROPERTIES INSTALL_RPATH "@loader_path/../${CMAKE_INSTALL_LIBDIR}")
+elseif(UNIX)
+  set_target_properties(main PROPERTIES INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}")
+endif()
 
 install(TARGETS main
   RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
