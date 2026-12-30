@@ -36,8 +36,8 @@ set_property(TARGET cppsample
 
 set_target_properties(
   cppsample PROPERTIES
-  SOVERSION 1
-  VERSION   1.0.0
+  SOVERSION ${PROJECT_VERSION_MAJOR}
+  VERSION   ${PROJECT_VERSION}
 )
 
 # https://www.youtube.com/watch?v=m0DwB4OvDXk
