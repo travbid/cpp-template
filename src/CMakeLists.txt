@@ -33,7 +33,9 @@ include(GenerateExportHeader)
 generate_export_header(cppsample)
 
 set_property(TARGET cppsample
-  PROPERTY PUBLIC_HEADER ${cppsample_headers}
+  PROPERTY PUBLIC_HEADER
+    ${cppsample_headers}
+    ${CMAKE_CURRENT_BINARY_DIR}/cppsample_export.h
 )
 
 set_target_properties(
