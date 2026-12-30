@@ -39,7 +39,7 @@ set_property(TARGET cppsample
 set_target_properties(
   cppsample PROPERTIES
   SOVERSION 1
-  Version   1.0.0
+  VERSION   1.0.0
 )
 
 # https://www.youtube.com/watch?v=m0DwB4OvDXk
