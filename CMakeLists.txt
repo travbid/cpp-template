@@ -66,6 +66,7 @@ endif()
 add_subdirectory(src)
 
 if(BUILD_TESTS)
+  enable_testing()
   find_package(GTest CONFIG REQUIRED
     NO_DEFAULT_PATH
     PATHS ${CMAKE_BINARY_DIR}

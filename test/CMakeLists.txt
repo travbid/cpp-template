@@ -11,3 +11,4 @@ target_link_libraries(cppsample_test
   PRIVATE GTest::gtest
   PRIVATE trav::cppsample
 )
+add_test(NAME cppsample_test COMMAND cppsample_test)
