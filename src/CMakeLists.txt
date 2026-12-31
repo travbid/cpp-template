@@ -1,6 +1,4 @@
 
-option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
-
 set(cppsample_headers
   ../include/add.hpp
   ../include/sub.hpp

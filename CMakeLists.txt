@@ -10,9 +10,10 @@ set(CMAKE_VISIBILITY_INLINES_HIDDEN YES)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-
+option(USE_STATIC_MSVC_RUNTIME "Link the static MSVC runtime (/MT) instead of the dynamic runtime (/MD)" ON)
 option(USE_LTO "Enable Link-Time Optimization for Release builds" ON)
 option(USE_LIBC++ "Add the compilation flag -stdlib=libc++" OFF)
+option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
 option(BUILD_TESTS "Build the tests" ON)
 
 # https://www.kitware.com/cmake-and-the-default-build-type/
@@ -36,7 +37,12 @@ if(CMAKE_GENERATOR STREQUAL "Ninja")
   add_compile_options($<$<COMPILE_LANG_AND_ID:CXX,Clang>:$<$<VERSION_GREATER_EQUAL:$<CXX_COMPILER_VERSION>,3.5>:-fcolor-diagnostics>>)
 endif()
 
-set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+if(MSVC AND USE_STATIC_MSVC_RUNTIME)
+  if(BUILD_SHARED_LIBS)
+    message(FATAL_ERROR "Static MSVC runtime (/MT) is unsafe with BUILD_SHARED_LIBS=ON")
+  endif()
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
 
 if(MSVC)
   add_compile_options(/utf-8 /W4 /WX)
