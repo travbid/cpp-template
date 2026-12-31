@@ -121,4 +121,4 @@ jobs:
           build_dir: build_tidy
           c_compiler: clang
           cpp_compiler: clang++
-      - run: python3 run-clang-tidy.py -p build_tidy
+      - run: run-clang-tidy -p build_tidy
