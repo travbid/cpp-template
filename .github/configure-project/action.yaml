@@ -19,22 +19,16 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - run: >
-        sudo apt-get install -y
-        ninja-build
+    - run: |
+        sudo apt-get update
+        sudo apt-get install --yes ninja-build
       shell: bash
-    - run: python3 -m pip install --upgrade conan toml-cli
+    - run: pipx install conan
       shell: bash
-    - run: conan profile detect --name default --force
-      shell: bash
-    - run: echo compiler.libcxx=libstdc++11 >> $(conan profile path default)
-      shell: bash
-    - run: >
-        echo compiler=clang >> $(conan profile path default) &&
-        echo [buildenv] >> $(conan profile path default) &&
-        echo CC=clang >> $(conan profile path default) &&
-        echo CXX=clang++ >> $(conan profile path default) 
-      if: ${{inputs.cpp_compiler}} == 'clang++'
+    - run: |
+        CC=${{ inputs.c_compiler }} CXX=${{ inputs.cpp_compiler }} conan profile detect --name default --force
+        printf '\n[conf]\ntools.build:compiler_executables={"c": "%s", "cpp": "%s"}\n' \
+          "${{ inputs.c_compiler }}" "${{ inputs.cpp_compiler }}" >> "$(conan profile path default)"
       shell: bash
     - run: conan profile show
       shell: bash
