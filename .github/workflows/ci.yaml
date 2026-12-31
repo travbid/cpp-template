@@ -54,6 +54,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update
+          sudo apt-get install --yes libc++-dev libc++abi-dev
       - uses: ./.github/configure-project
         with:
           build_dir: build_libcplusplus
@@ -90,7 +93,7 @@ jobs:
           ./conanfile.txt
       - run: >
           cmake
-          -G  "Visual Studio 17 2022"
+          -G  "Visual Studio 18 2026"
           -S . -B build_msvc
       - run: cmake --build build_msvc --config Release --verbose
       - run: ctest --test-dir build_msvc --build-config Release --output-on-failure
