@@ -1,13 +1,7 @@
 
-set(cppsample_headers
-  ../include/add.hpp
-  ../include/sub.hpp
-)
-
 set(cppsample_sources
   add.cpp
   sub.cpp
-  ${cppsample_headers}
 )
 
 if(BUILD_SHARED_LIBS)
@@ -18,18 +12,21 @@ endif()
 
 add_library(trav::cppsample ALIAS cppsample)
 
-target_include_directories(cppsample
-  PUBLIC ${PROJECT_SOURCE_DIR}/include
-  PUBLIC ${CMAKE_BINARY_DIR}/src
+include(GenerateExportHeader)
+generate_export_header(cppsample
+  EXPORT_FILE_NAME "${CMAKE_CURRENT_BINARY_DIR}/include/cppsample_export.h"
 )
 
-include(GenerateExportHeader)
-generate_export_header(cppsample)
-
-set_property(TARGET cppsample
-  PROPERTY PUBLIC_HEADER
-    ${cppsample_headers}
-    ${CMAKE_CURRENT_BINARY_DIR}/cppsample_export.h
+target_sources(cppsample
+  PUBLIC
+    FILE_SET HEADERS
+      BASE_DIRS
+        "${PROJECT_SOURCE_DIR}/include"
+        "${CMAKE_CURRENT_BINARY_DIR}/include"
+      FILES
+        "${PROJECT_SOURCE_DIR}/include/add.hpp"
+        "${PROJECT_SOURCE_DIR}/include/sub.hpp"
+        "${CMAKE_CURRENT_BINARY_DIR}/include/cppsample_export.h"
 )
 
 set_target_properties(
@@ -48,7 +45,7 @@ install(TARGETS cppsample
     NAMELINK_COMPONENT cppsample_Development
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     COMPONENT cppsample_Development
-  PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+  FILE_SET HEADERS DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     COMPONENT cppsample_Development
 )
 
