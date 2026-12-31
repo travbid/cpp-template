@@ -15,12 +15,12 @@ option(USE_STATIC_MSVC_RUNTIME "Link the static MSVC runtime (/MT) instead of th
 option(USE_LTO "Enable Link-Time Optimization for Release builds" ON)
 option(USE_LIBC++ "Add the compilation flag -stdlib=libc++" OFF)
 option(BUILD_SHARED_LIBS "Build using shared libraries" OFF)
-option(BUILD_TESTS "Build the tests" ON)
+option(BUILD_TESTS "Build the tests" ${PROJECT_IS_TOP_LEVEL})
 
 # https://www.kitware.com/cmake-and-the-default-build-type/
 # Set a default build type if none was specified
 set(default_build_type "Release")
-if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+if(${PROJECT_IS_TOP_LEVEL} AND NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   message(STATUS "Setting build type to '${default_build_type}' as none was specified.")
   set(CMAKE_BUILD_TYPE "${default_build_type}" CACHE
     STRING "Choose the type of build." FORCE)
