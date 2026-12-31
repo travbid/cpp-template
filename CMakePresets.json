@@ -2,7 +2,7 @@
   "version": 6,
   "cmakeMinimumRequired": {
     "major": 4,
-    "minor": 0,
+    "minor": 2,
     "patch": 0
   },
   "configurePresets": [
@@ -69,9 +69,9 @@
     },
     {
       "name": "msvc",
-      "displayName": "MSVC (Visual Studio 2022)",
+      "displayName": "MSVC (Visual Studio 2026)",
       "inherits": "base",
-      "generator": "Visual Studio 17 2022",
+      "generator": "Visual Studio 18 2026",
       "condition": {
         "type": "equals",
         "lhs": "${hostSystemName}",
